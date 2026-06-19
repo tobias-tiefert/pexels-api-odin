@@ -1,14 +1,19 @@
-<h1>Pexels API - The Odin Project</h1>
+<header>
+  <div class="title">
+    <h1>Pexels API</h1>
+    <div>The Odin Project</div>
+  </div>
+  
+  <%= form_with url: root_path, method: :get, data: { controller: "auto-submit" } do |form| %>
+  <%= form.select :collection, @collections, { selected: @collection["id"] }, { data: { action: "change->auto-submit#submit" } }%>
+  <%end%>
+</header>
 
-<%= form_with url: root_path, method: :get, data: { controller: "auto-submit" } do |form| %>
-<%= form.select :collection, @collections, { selected: @collection["id"] }, { data: { action: "change->auto-submit#submit" } }%>
-<%end%>
-
-<ul>
-    <% @collection["media"].each do |image| %>
-      <li>
+<ul class="photo-list">
+    <% @collection["media"].shuffle.each do |image| %>
+      <li class="photo-list__photo">
         <img src="<%= image["src"]["original"]%>?auto=compress&cs=tinysrgb&fit=crop&h=800&w=800" alt="<%=image["alt"]%>" style="background-color:<%= image["avg_color"]%>;">
-        Photo by <a href="<%=image["url"]%>" target="_blank"><%=image["photographer"]%> on Pexels</a>
+       <div class="credentials">Photo by <a href="<%=image["url"]%>" target="_blank"><%=image["photographer"]%> on Pexels</a></div>
       </li>
     <%end%>
 </ul>

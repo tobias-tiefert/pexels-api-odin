@@ -3,7 +3,6 @@
     font-family: var(--text-font);
     background-color: var(--background);
     color: var(--text);
-    padding: 0 0 8rem 0;
     }
     input[type="submit"]{
     display: none;
@@ -48,5 +47,10 @@
   display: block;
   width: 100%;
 }
-
+a{
+  color: black;
+}
+a:hover{
+  color:darkcyan;
+}
 }
