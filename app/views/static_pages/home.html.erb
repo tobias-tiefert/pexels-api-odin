@@ -1,8 +1,7 @@
 <h1>Pexels API - The Odin Project</h1>
 
-<%= form_with url: root_path, method: :get do |form| %>
-<%= form.select :collection, @collections, selected: @collection["id"] %>
-<%= form.button "change", type: "submit", name: nil, class: "button button--primary"  %>
+<%= form_with url: root_path, method: :get, data: { controller: "auto-submit" } do |form| %>
+<%= form.select :collection, @collections, { selected: @collection["id"] }, { data: { action: "change->auto-submit#submit" } }%>
 <%end%>
 
 <ul>
