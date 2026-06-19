@@ -1,8 +1,17 @@
 <h1>Pexels API - The Odin Project</h1>
-<ul>
-<% @collections.each do |collection| %>
-  <li><%= collection["title"]%></li>
+
+<%= form_with url: root_path, method: :get do |form| %>
+<%= form.select :collection, @collections, selected: @collection["id"] %>
+<%= form.button "change", type: "submit", name: nil, class: "button button--primary"  %>
 <%end%>
+
+<ul>
+    <% @collection["media"].each do |image| %>
+      <li>
+        <img src="<%= image["src"]["original"]%>?auto=compress&cs=tinysrgb&fit=crop&h=800&w=800" alt="<%=image["alt"]%>" style="background-color:<%= image["avg_color"]%>;">
+        Photo by <a href="<%=image["url"]%>" target="_blank"><%=image["photographer"]%> on Pexels</a>
+      </li>
+    <%end%>
 </ul>
 
-<img src="<%= @collection["media"].sample["src"]["large"]%>" alt="">
+
