@@ -1,0 +1,8 @@
+<h1>Pexels API - The Odin Project</h1>
+<ul>
+<% @collections.each do |collection| %>
+  <li><%= collection["title"]%></li>
+<%end%>
+</ul>
+
+<img src="<%= @collection["media"].sample["src"]["large"]%>" alt="">
